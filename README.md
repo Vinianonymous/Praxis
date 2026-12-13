@@ -44,7 +44,5 @@ The Theme I've been working in to work on.
 - Compact mode's tab height depends on Obsidian honoring `--tab-height`; the
   nav-row spacing applies regardless.
 
-## Before submitting to the community list
 
-Add a `screenshot.png` (ideally 1024×768 or larger) next to this README — it
-cannot be captured without Obsidian running.
+ Hope someone enjoys

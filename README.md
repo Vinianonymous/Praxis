@@ -1,6 +1,7 @@
 # Praxis
-The Theme I've been working in
+The Theme I've been working in to work on.
 
+![Demo](image.png)
 
 ## Features
 

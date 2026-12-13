@@ -1,7 +1,8 @@
 # Praxis
 The Theme I've been working in to work on.
 
-![Demo](image.png)
+![Demo](screenshots/image.png)
+![Demo](screenshots/light.png)
 
 ## Features
 

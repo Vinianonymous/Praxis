@@ -1,5 +1,6 @@
 /* =========================================================================
-   PRAXIS2
+   PRAXIS
+   Minimal. Squared. Translucent.
    ========================================================================= */
 
 /* @settings
@@ -31,13 +32,53 @@ settings:
         max: 100
         step: 1
     -
-        id: praxis-heading-color
-        title: Heading text color
-        description: Color of the text inside the heading bar.
+        id: praxis-h1-color
+        title: H1 text color
+        description: Color of the text inside the level 1 heading bar.
         type: variable-themed-color
         format: hex
-        default-light: '#23242a'
-        default-dark: '#d6d6dd'
+        default-light: '#c62828'
+        default-dark: '#ff6b6b'
+    -
+        id: praxis-h2-color
+        title: H2 text color
+        description: Color of the text inside the level 2 heading bar.
+        type: variable-themed-color
+        format: hex
+        default-light: '#c25e00'
+        default-dark: '#ffa94d'
+    -
+        id: praxis-h3-color
+        title: H3 text color
+        description: Color of the text inside the level 3 heading bar.
+        type: variable-themed-color
+        format: hex
+        default-light: '#2e7d32'
+        default-dark: '#69db7c'
+    -
+        id: praxis-h4-color
+        title: H4 text color
+        description: Color of the text inside the level 4 heading bar.
+        type: variable-themed-color
+        format: hex
+        default-light: '#1565c0'
+        default-dark: '#4dabf7'
+    -
+        id: praxis-h5-color
+        title: H5 text color
+        description: Color of the text inside the level 5 heading bar.
+        type: variable-themed-color
+        format: hex
+        default-light: '#6a1b9a'
+        default-dark: '#b197fc'
+    -
+        id: praxis-h6-color
+        title: H6 text color
+        description: Color of the text inside the level 6 heading bar.
+        type: variable-themed-color
+        format: hex
+        default-light: '#00796b'
+        default-dark: '#38d9a9'
     -
         id: praxis-quotes
         title: Blockquotes
@@ -228,7 +269,21 @@ body {
     --h5-weight: 600;
     --h6-weight: 600;
     --praxis-heading-opacity: 100;
-    --praxis-heading-color: var(--text-normal);
+    /* One text color per heading level. These are the light defaults;
+       the dark block below overrides them. */
+    --praxis-h1-color: #c62828;
+    --praxis-h2-color: #c25e00;
+    --praxis-h3-color: #2e7d32;
+    --praxis-h4-color: #1565c0;
+    --praxis-h5-color: #6a1b9a;
+    --praxis-h6-color: #00796b;
+    /* Keep Obsidian's native heading variables in sync. */
+    --h1-color: var(--praxis-h1-color);
+    --h2-color: var(--praxis-h2-color);
+    --h3-color: var(--praxis-h3-color);
+    --h4-color: var(--praxis-h4-color);
+    --h5-color: var(--praxis-h5-color);
+    --h6-color: var(--praxis-h6-color);
     --praxis-guide-width: 4px;
     --praxis-guide-strength: 60;
 
@@ -276,6 +331,12 @@ body {
     --list-marker-color-hover: #9b9ba8;
     --code-background: rgba(0, 0, 0, 0.24);
     --praxis-heading-bg: #26272d;
+    --praxis-h1-color: #ff6b6b;
+    --praxis-h2-color: #ffa94d;
+    --praxis-h3-color: #69db7c;
+    --praxis-h4-color: #4dabf7;
+    --praxis-h5-color: #b197fc;
+    --praxis-h6-color: #38d9a9;
     --praxis-quote-accent: #a78bfa;
     --praxis-surface: #16161a;
   }
@@ -390,7 +451,6 @@ body {
     var(--praxis-heading-bg) calc(var(--praxis-heading-opacity) * 1%),
     transparent
   );
-  color: var(--praxis-heading-color);
   text-align: center;
   padding: 0.35em 1em;
   margin: 1.4em 0 0.75em;
@@ -398,9 +458,36 @@ body {
   letter-spacing: 0.015em;
 }
 
+/* Each heading level gets its own text color. */
 .markdown-rendered h1,
 .markdown-preview-view h1 {
+  color: var(--praxis-h1-color);
   margin-top: 1.8em;
+}
+
+.markdown-rendered h2,
+.markdown-preview-view h2 {
+  color: var(--praxis-h2-color);
+}
+
+.markdown-rendered h3,
+.markdown-preview-view h3 {
+  color: var(--praxis-h3-color);
+}
+
+.markdown-rendered h4,
+.markdown-preview-view h4 {
+  color: var(--praxis-h4-color);
+}
+
+.markdown-rendered h5,
+.markdown-preview-view h5 {
+  color: var(--praxis-h5-color);
+}
+
+.markdown-rendered h6,
+.markdown-preview-view h6 {
+  color: var(--praxis-h6-color);
 }
 
 /* Live Preview headings: same solid, centered bar. */
@@ -410,13 +497,36 @@ body {
     var(--praxis-heading-bg) calc(var(--praxis-heading-opacity) * 1%),
     transparent
   );
-  color: var(--praxis-heading-color);
   text-align: center;
   padding-block: 0.35em;
   margin-inline: -14px;
   padding-inline: 14px;
   border-radius: 0;
   letter-spacing: 0.015em;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.cm-header-1 {
+  color: var(--praxis-h1-color);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.cm-header-2 {
+  color: var(--praxis-h2-color);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.cm-header-3 {
+  color: var(--praxis-h3-color);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.cm-header-4 {
+  color: var(--praxis-h4-color);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.cm-header-5 {
+  color: var(--praxis-h5-color);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.cm-header-6 {
+  color: var(--praxis-h6-color);
 }
 
 /* ------------------------------------------------------------ 4. Quotes */
